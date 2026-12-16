@@ -4,6 +4,8 @@ import { products } from './data/products'
 import { calculateNorm } from './utils/calories'
 import type { DiaryEntry, Product } from './types'
 import { ProductRow } from './components/ProductRow'
+import { formatHuman, todayISO } from './utils/date'
+
 
 
 function App() {
@@ -20,7 +22,9 @@ function App() {
     const entry: DiaryEntry = {
       id: crypto.randomUUID(),
       name: product.name,
-      grams
+      grams,
+      per100: product,
+      date: todayISO()
     }
     setDiary([...diary, entry])
   }
@@ -31,10 +35,10 @@ function App() {
     product.name.toLowerCase().includes(query.toLowerCase())
   )
 
-  const totalKcal = diary.reduce((sum, entry) => sum + entry.product.kcal * entry.grams / 100, 0)
-  const totalProtein = diary.reduce((sum, entry) => sum + entry.product.protein * entry.grams / 100, 0)
-  const totalFat = diary.reduce((sum, entry) => sum + entry.product.fat * entry.grams / 100, 0)
-  const totalCarbs = diary.reduce((sum, entry) => sum + entry.product.carbs * entry.grams / 100, 0)
+  const totalKcal = diary.reduce((sum, entry) => sum + entry.per100.kcal * entry.grams / 100, 0)
+  const totalProtein = diary.reduce((sum, entry) => sum + entry.per100.protein * entry.grams / 100, 0)
+  const totalFat = diary.reduce((sum, entry) => sum + entry.per100.fat * entry.grams / 100, 0)
+  const totalCarbs = diary.reduce((sum, entry) => sum + entry.per100.carbs * entry.grams / 100, 0)
 
   const kbju = [
     { id: 'kcal', name: 'Калории', value: Math.round(totalKcal) },
@@ -48,7 +52,7 @@ function App() {
     <div className="app">
       <header className="header">
         <h1>КБЖУ-трекер</h1>
-        <p className='date'>8 ноября</p>
+        <p className='date'>{formatHuman(todayISO())}</p>
       </header>
 
       <section className='totals'>
@@ -120,7 +124,7 @@ function App() {
             </select>
           </div>
 
-          {isFilled
+          {norm !== null
             ? <p>Ваша норма: {norm} ккал</p>
             : <p className='hint'>Заполните вес, рост и возраст</p>}
 
@@ -129,9 +133,9 @@ function App() {
         <ul className='field' role='list'>
           {diary.map((entry) => (
             <li className='product' key={entry.id}>
-              <span>{entry.product.name}</span>
+              <span>{entry.name}</span>
               <span>{entry.grams} гр</span>
-              <span>{Math.round(entry.product.kcal * entry.grams / 100)} кл</span>
+              <span>{Math.round(entry.per100.kcal * entry.grams / 100)} кл</span>
             </li>
           ))}
         </ul>

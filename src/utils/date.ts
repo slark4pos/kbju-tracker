@@ -18,6 +18,12 @@ export function shiftDays(iso: string, days: number): string {
     return toISO(date)
 }
 
-export function formatHuman(iso: string): string {
-    return iso
+export function formatHuman(dateKey: string): string {
+    const [day, month, year] = dateKey.split('-').map(Number)
+    const date = new Date(year, month - 1, day)
+    const dayAndMonth = date.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long'
+    })
+    return `${dayAndMonth} ${year} года`
 }
