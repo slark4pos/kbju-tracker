@@ -19,21 +19,13 @@ function App() {
   function addProduct(product: Product, grams: number) {
     const entry: DiaryEntry = {
       id: crypto.randomUUID(),
-      product,
+      name: product.name,
       grams
     }
     setDiary([...diary, entry])
   }
 
-  const isFilled = weight !== '' && height !== '' && age !== ''
-
-  const norm = isFilled ? calculateNorm({
-    weight: Number(weight),
-    height: Number(height),
-    age: Number(age),
-    gender: gender,
-    activity: Number(activity)
-  }) : null
+  const norm = calculateNorm({ weight, height, age, gender, activity })
 
   const foundProducts = products.filter((product) =>
     product.name.toLowerCase().includes(query.toLowerCase())
