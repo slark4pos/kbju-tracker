@@ -5,6 +5,8 @@ import { calculateNorm } from './utils/calories'
 import type { DiaryEntry, Product } from './types'
 import { ProductRow } from './components/ProductRow'
 import { formatHuman, todayISO } from './utils/date'
+import { TotalsBar } from './components/TotalBar'
+import { sumEntries } from './utils/nutrition'
 
 
 
@@ -35,17 +37,7 @@ function App() {
     product.name.toLowerCase().includes(query.toLowerCase())
   )
 
-  const totalKcal = diary.reduce((sum, entry) => sum + entry.per100.kcal * entry.grams / 100, 0)
-  const totalProtein = diary.reduce((sum, entry) => sum + entry.per100.protein * entry.grams / 100, 0)
-  const totalFat = diary.reduce((sum, entry) => sum + entry.per100.fat * entry.grams / 100, 0)
-  const totalCarbs = diary.reduce((sum, entry) => sum + entry.per100.carbs * entry.grams / 100, 0)
-
-  const kbju = [
-    { id: 'kcal', name: 'Калории', value: Math.round(totalKcal) },
-    { id: 'protein', name: 'Белок', value: Math.round(totalProtein) },
-    { id: 'fat', name: 'Жиры', value: Math.round(totalFat) },
-    { id: 'carbs', name: 'Углеводы', value: Math.round(totalCarbs) }
-  ]
+  const totals = sumEntries(diary)
 
   return (
 
@@ -55,14 +47,7 @@ function App() {
         <p className='date'>{formatHuman(todayISO())}</p>
       </header>
 
-      <section className='totals'>
-        {kbju.map((item) => (
-          <div className='total' key={item.id}>
-            <span className='total-value'>{item.value}</span>
-            <span className='total-label'>{item.name}</span>
-          </div>
-        ))}
-      </section>
+      <TotalsBar totals={totals} norm={norm}/>
 
       <main className='meals'>
         <section className='calc'>
@@ -166,7 +151,7 @@ function App() {
       <footer>
         <button className="add">Добавить продукт</button>
       </footer>
-    </div>
+    </div >
   )
 }
 export default App

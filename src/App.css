@@ -49,9 +49,12 @@
 }
 
 .totals {
- margin-bottom: 16px;
- display: flex;
- gap: 8px;
+  margin-bottom: 16px;
+}
+
+.totals-cards {
+  display: flex;
+  gap: 8px;
 }
 
 .product {

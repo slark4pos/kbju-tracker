@@ -15,6 +15,7 @@ export function TotalsBar({ totals, norm }: TotalBarProps) {
 
     const eaten = Math.round(totals.kcal)
     const isOver = norm !== null && eaten > norm
+    
 
     return (
         <section className="totals" aria-label="Итоги дня" >
@@ -27,6 +28,7 @@ export function TotalsBar({ totals, norm }: TotalBarProps) {
                 </div>
                     ))
     }
+
             </div>
             {
                 norm !== null && (
@@ -43,6 +45,7 @@ export function TotalsBar({ totals, norm }: TotalBarProps) {
                     </div>
                 )
             }
+            {norm === null && <p className="hint">Заполните вес, рост и возраст, чтобы увидеть прогресс.</p>}
         </section>
     )
 }
