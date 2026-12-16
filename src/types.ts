@@ -33,7 +33,7 @@ id: string
 name: string
 grams: number
 per100: Nutrition
-date: string // формат 'ГГГГ-ММ-ДД'
+date: string 
 }
 // Личные данные для расчёта нормы.
 // Все поля — строки, потому что приходят из полей ввода.
